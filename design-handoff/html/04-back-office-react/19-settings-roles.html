@@ -1,0 +1,287 @@
+<!DOCTYPE html><html><head><title>Settings · Users, roles & limits</title><link rel="stylesheet" href="../../fonts/fonts.css"><meta charset="utf-8"><style>.sc-placeholder { background: color-mix(in srgb, currentcolor 8%, transparent 92%); border: 1px solid color-mix(in srgb, currentcolor, transparent); border-radius: 2px; box-sizing: border-box; overflow: hidden; }
+@keyframes sc-shine { 
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+html.sc-dc-streaming .sc-placeholder, html.sc-dc-streaming .sc-interp.sc-missing { position: relative; background: color-mix(in srgb, currentcolor 5%, transparent 95%); border-color: transparent; }
+html.sc-dc-streaming .sc-placeholder::before, html.sc-dc-streaming .sc-interp.sc-missing::before { content: ""; position: absolute; inset: 0px; pointer-events: none; background: linear-gradient(90deg, rgba(217, 119, 87, 0) 25%, rgba(247, 225, 211, 0.95) 37%, rgba(217, 119, 87, 0) 63%) 0% 0% / 400% 100%; animation: 1.4s ease 0s infinite normal none running sc-shine; }
+html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before, html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before { animation: auto ease 0s 1 normal none running none; background: color-mix(in srgb, currentcolor 8%, transparent 92%); }
+.sc-placeholder-error { padding: 4px 8px; font: 11px / 1.4 ui-monospace, monospace; color: color-mix(in srgb, currentcolor 70%, transparent 30%); word-break: break-word; }
+.sc-interp.sc-missing { display: inline-block; width: 2em; height: 1em; overflow: hidden; vertical-align: text-bottom; background: rgba(255, 255, 255, 0.3); border: 1px solid rgba(0, 0, 0, 0.5); border-radius: 2px; box-sizing: border-box; color: transparent; user-select: none; }
+.sc-interp.sc-unresolved { font-family: ui-monospace, monospace; font-size: 0.85em; color: color-mix(in srgb, currentcolor, transparent); background: color-mix(in srgb, currentcolor 10%, transparent 90%); border-radius: 3px; padding: 0px 3px; }
+.sc-host.sc-has-error { position: relative; }
+.sc-logic-error { position: absolute; top: 8px; left: 8px; z-index: 2147483647; max-width: 60ch; padding: 6px 10px; background: rgb(176, 0, 32); color: rgb(255, 255, 255); font: 12px / 1.4 ui-monospace, monospace; border-radius: 4px; white-space: pre-wrap; pointer-events: none; }
+@media print {
+  @page { margin: 0.5cm; }
+  figure, table { break-inside: avoid; }
+  #dc-root, #dc-root > .sc-host { height: auto; }
+  *, ::before, ::after { print-color-adjust: exact; backdrop-filter: none !important; animation-delay: -99s !important; animation-duration: 0.001s !important; animation-iteration-count: 1 !important; animation-fill-mode: both !important; animation-play-state: running !important; transition-duration: 0s !important; }
+}
+@layer {
+  @media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-iteration-count: 1 !important; animation-timing-function: linear(0 0%, 1 0.01%, 1 100%) !important; }
+}
+  :root[data-reduce-motion="true"], :root[data-reduce-motion="true"] *, :root[data-reduce-motion="true"] ::before, :root[data-reduce-motion="true"] ::after { animation-iteration-count: 1 !important; animation-timing-function: linear(0 0%, 1 0.01%, 1 100%) !important; }
+}
+@media print {
+  html { print-color-adjust: exact; }
+  * { scrollbar-width: none !important; }
+  [data-dc-editor-overlay], [data-omelette-chrome], [data-noncommentable] { display: none !important; }
+}
+x-dc { display: none !important; }
+.gx { --bg: #F6F6F7; --surface: #FFFFFF; --surface-2: #F2F2F4; --surface-3: #E9E9EC; --border: #E4E4E7; --border-strong: #D0D0D6; --text: #0C0C0F; --text-2: #46464F; --text-3: #676772; --ink: #111114; --on-ink: #FFFFFF; --brand: #D7141A; --brand-hover: #B91016; --brand-soft: #FDECEC; --brand-text: #C2121A; --on-brand: #FFFFFF; --success: #067647; --success-soft: #E6F5EC; --warning: #9A5800; --warning-soft: #FEF3DC; --danger: #B42318; --danger-soft: #FDECEA; --info: #1D4ED8; --info-soft: #EAF0FE; --neutral-soft: #EFEFF1; --overlay: rgba(12,12,15,.52); --shadow-sm: 0 1px 2px rgba(16,16,20,.06); --shadow-md: 0 1px 2px rgba(16,16,20,.05),0 6px 16px rgba(16,16,20,.07); --shadow-lg: 0 2px 6px rgba(16,16,20,.06),0 24px 48px rgba(16,16,20,.16); --c1: #111114; --c2: #D7141A; --c3: #2563EB; --c4: #0E9F6E; --c5: #D97706; --c6: #7C3AED; --c7: #A1A1AA; --grid: #EDEDF0; }
+.gx.dark { --bg: #09090B; --surface: #121215; --surface-2: #1A1A1E; --surface-3: #25252A; --border: #26262B; --border-strong: #3A3A42; --text: #F4F4F5; --text-2: #B6B6BF; --text-3: #90909A; --ink: #F4F4F5; --on-ink: #0B0B0D; --brand: #E01B22; --brand-hover: #F0353B; --brand-soft: rgba(240,60,66,.15); --brand-text: #FF6E73; --on-brand: #FFFFFF; --success: #4CD18F; --success-soft: rgba(76,209,143,.13); --warning: #F5B544; --warning-soft: rgba(245,181,68,.13); --danger: #FF7B72; --danger-soft: rgba(255,123,114,.13); --info: #7AAEFF; --info-soft: rgba(122,174,255,.13); --neutral-soft: #222227; --overlay: rgba(0,0,0,.62); --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow-md: 0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.35); --shadow-lg: 0 2px 6px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.55); --c1: #F4F4F5; --c2: #FF4D53; --c3: #5B8DEF; --c4: #34C28A; --c5: #F0A43A; --c6: #A78BFA; --c7: #6B6B75; --grid: #202025; }
+.gx { font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; letter-spacing: -0.006em; }
+.gx * { box-sizing: border-box; }
+.gx .num, .gx td, .gx .tnum { font-variant-numeric: tabular-nums; }
+.gx button, .gx input, .gx select { font: inherit; color: inherit; }
+.gx button { cursor: pointer; }
+.gx :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.gx .mono { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0px; }
+.gx-root { zoom: 0.95; }
+/*x https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap*/
+body { margin: 0px; }
+a { color: var(--brand-text); }
+.cd { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0px; }
+.ch { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ch h2 { margin: 0px; font-size: 15px; font-weight: 700; }
+.tt { width: 100%; border-collapse: separate; border-spacing: 0px; overflow: clip; font-size: 13px; }
+.tt th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text-3); padding: 10px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.tt td { padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.tt tbody th { background: transparent; font-size: 13px; color: var(--text); font-weight: 650; padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+.tt tbody tr:last-child td, .tt tbody tr:last-child th { border-bottom: 0px; }
+.tt tfoot th { background: transparent; padding: 12px; border-top: 1px solid var(--border-strong); border-bottom: 0px; font-size: 13px; font-weight: 700; color: var(--text); text-transform: none; letter-spacing: 0px; }
+.tt tfoot td { white-space: nowrap; padding: 12px; border-top: 1px solid var(--border-strong); font-weight: 700; }
+.b { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0px 8px; border-radius: 999px; font-size: 12px; font-weight: 650; white-space: nowrap; }
+.b::before { content: ""; width: 6px; height: 6px; border-radius: 9px; background: currentcolor; }
+.ok { background: var(--success-soft); color: var(--success); }
+.wa { background: var(--warning-soft); color: var(--warning); }
+.da { background: var(--danger-soft); color: var(--danger); }
+.inf { background: var(--info-soft); color: var(--info); }
+.ne { background: var(--neutral-soft); color: var(--text-2); }
+.gx .bp { height: 36px; padding: 0px 14px; border-radius: 9px; border: 0px; background: var(--ink); color: var(--on-ink); font-size: 13px; font-weight: 650; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.gx .bs { height: 36px; padding: 0px 14px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 650; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.lb { font-size: 12px; font-weight: 600; color: var(--text-3); }
+.gx .fi { height: 38px; padding: 0px 12px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 14px; width: 100%; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12.5px; }
+.tt td { font-variant-numeric: tabular-nums; }
+.ck { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; font-size: 12px; font-weight: 800; }
+.ck.y { background: var(--ink); color: var(--on-ink); }
+.ck.n { border: 1.5px solid var(--border-strong); }
+.lim { font-size: 12px; font-weight: 650; padding: 3px 8px; border-radius: 6px; background: var(--surface-3); }
+/*x https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..300&display=swap*/
+/*x https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,100..900&display=swap*/
+/*x https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@1,500&display=swap*/
+/*x https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,700&display=swap*/
+/*x https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@1,700&display=swap*/
+body { margin: 0px; }
+body { margin: 0px; }
+.gx .tbi { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; color: var(--text-2); position: relative; }
+body:not([data-dc-editor-overlay-hidden]) [data-dc-editor-hover][data-dc-editor-hover-stroke]:not([data-dc-editor-selected]) { filter: drop-shadow(0 0 calc(1*var(--dc-chrome-unit,1px)) color-mix(in srgb,#2a78d6 90%,transparent)) drop-shadow(0 0 calc(2*var(--dc-chrome-unit,1px)) color-mix(in srgb,#2a78d6 55%,transparent)) !important; }
+body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy="copy"]) [data-dc-editor-dragging], body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy]) [data-dc-dragging], body[data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower] { opacity: 0.55 !important; }
+:is(body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy="copy"]) [data-dc-editor-dragging], body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy]) [data-dc-dragging], body[data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]):where(:not([style*="outline-offset"])) { outline: calc(2*var(--dc-chrome-unit,1px)) solid #2a78d6 !important; outline-offset: calc(-1*var(--dc-chrome-unit,1px)) !important; }
+body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging], body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging], body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging] > *, body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging] > * { opacity: 0 !important; outline: none !important; }
+[data-dc-editor-drag-proxy], [data-dc-editor-drag-proxy] * { pointer-events: none !important; }
+body[data-dc-editor-no-anchor], body[data-dc-editor-no-anchor] * { overflow-anchor: none !important; }
+body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) * { cursor: default !important; user-select: none !important; }
+body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) :not([data-dc-editor-overlay-root]):not([data-dc-editor-overlay-root] *) { pointer-events: auto !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]), body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]) { pointer-events: none !important; }
+body[data-dc-editor-move] :not([data-dc-editor-overlay-root]):not([data-dc-editor-overlay-root] *) { pointer-events: auto !important; transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+img[data-tool-layer]:not(#dc-no-such-id) { pointer-events: none !important; }
+body[data-dc-editor-on] :is([data-dc-editor-clear], [data-dc-editor-clear] :not(svg *)):not(#dc-no-such-id) { pointer-events: none !important; }
+body[data-dc-editor-on][data-dc-editor-tool="rect"] *, body[data-dc-editor-on][data-dc-editor-tool="frame"] *, body[data-dc-editor-on][data-dc-editor-tool="grid"] *, body[data-dc-editor-on][data-dc-editor-tool="table"] *, body[data-dc-editor-on][data-dc-editor-tool="oval"] *, body[data-dc-editor-on][data-dc-editor-tool="arrow"] *, body[data-dc-editor-on][data-dc-editor-tool="line"] * { cursor: crosshair !important; }
+body[data-dc-editor-on][data-dc-editor-tool="text"] * { cursor: text !important; }
+body[data-dc-editor-on][data-dc-editor-tool="draw"] * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20viewBox=%220%200%2016%2016%22%3E%3Cpath%20d=%22M2%2014l1-4%208-8a2.1%202.1%200%200%201%203%203l-8%208-4%201z%22%20fill=%22%23333%22%20stroke=%22%23fff%22%20stroke-width=%221%22/%3E%3C/svg%3E") 1 15, crosshair !important; }
+body[data-dc-editor-on] [data-dc-editor-editing][contenteditable], body[data-dc-editor-on] [data-dc-editor-editing][contenteditable] *, body[data-dc-editor-on] [data-dc-editor-svg-editing] { cursor: text !important; }
+@supports (-webkit-touch-callout:none) {
+  body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) * { user-select: none !important; }
+  body[data-dc-editor-on] [data-dc-editor-editing], body[data-dc-editor-on] [data-dc-editor-editing] * { user-select: text !important; }
+}
+body[data-dc-editor-on] [data-dc-editor-editing]:not(:focus)::selection, body[data-dc-editor-on] [data-dc-editor-editing]:not(:focus) ::selection { background-color: rgba(103, 165, 233, 0.5); }
+@supports not (-webkit-touch-callout:none) {
+  @media (pointer: coarse) {
+  :where(:root)::selection { background-color: rgba(103, 165, 233, 0.5); }
+}
+}
+body[data-dc-editor-on] [data-dc-editor-editing="import"] { outline: none !important; }
+body[data-dc-editor-table] :is(td, th)[data-dc-editor-editing] { outline: none !important; }
+@media screen {
+  html:not([data-dc-canvas]):has(body[data-dc-editor-on]:not([data-dc-capturing]) .sc-host) { background: var(--dc-editor-backdrop,#ededeb); }
+  html:not([data-dc-canvas]) body[data-dc-editor-on]:not([data-dc-capturing]):has(.sc-host) { background: var(--dc-editor-backdrop,#ededeb); }
+}
+html:not([data-dc-canvas]) body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host) { min-height: calc(100vh - var(--dc-editor-host-vpad,0px)); }
+@media screen {
+  html:not([data-dc-canvas]) body[data-dc-editor-on]:not([data-dc-capturing]) .sc-host:not(.sc-host .sc-host) { background: var(--dc-editor-host-bg,#fff); }
+}
+html[data-dc-frameless], html[data-dc-frameless] body[data-dc-editor-on], html[data-dc-frameless] body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host) { background: transparent !important; min-height: 0px !important; }
+html:has(body[data-dc-capturing]), body[data-dc-capturing] { transition: none !important; }
+html[data-dc-canvas] { overflow: hidden; }
+html[data-dc-canvas] body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host)::before { content: ""; position: absolute; left: -100000px; top: -100000px; width: 200000px; height: 200000px; pointer-events: none; background: repeating-linear-gradient(45deg,var(--dc-editor-hatch-ink,rgba(0,0,0,.05)) 0 8px,transparent 8px 16px); clip-path: polygon(0px 0px, 100% 0px, 100% 50%, 50% 50%, 50% 100%, 0px 100%); }
+</style></head><body style="margin:0">
+<div id="dc-root"><div class="sc-host" data-sc-name="SettingsRoles"><div data-dc-tpl="3" class="gx gx-root " style="min-height: 1180px; display: flex; flex-wrap: wrap; background: var(--bg);">
+  <div data-dc-tpl="4" style="flex: 1 1 240px; max-width: 248px; display: flex;">
+    <div class="sc-host" data-sc-name="Sidebar" data-dc-tpl="5"><nav data-dc-tpl="3" class="gx " aria-label="Main" style="width: 248px; min-height: 1180px; height: 100%; padding: 18px 12px; display: flex; flex-direction: column; gap: 2px; background: var(--surface); border-right: 1px solid var(--border);">
+  <div data-dc-tpl="4" style="display: flex; flex-direction: column; line-height: 1; padding: 4px 10px 18px; width: 120px;">
+    <svg data-dc-tpl="5" width="96" height="11" viewBox="0 0 96 11" aria-hidden="true"><path data-dc-tpl="6" d="M32 10 C 52 3, 74 1, 94 4" stroke="var(--brand)" stroke-width="3" fill="none" stroke-linecap="round"></path></svg>
+    <div data-dc-tpl="7" style="font-weight: 900; font-size: 30px; letter-spacing: -0.05em;"><span data-dc-tpl="8" style="color: var(--text);">GER</span><span data-dc-tpl="9" style="color: var(--brand);">AX</span></div>
+  </div>
+  
+    <a data-dc-tpl="11" href="#" style="display: flex; align-items: center; gap: 12px; height: 38px; padding: 0px 10px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); background: transparent; position: relative;">
+      <span data-dc-tpl="12" style="position: absolute; left: -12px; top: 9px; width: 3px; height: 20px; border-radius: 0px 3px 3px 0px; background: transparent;"></span>
+      <svg data-dc-tpl="13" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="14" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg>
+      <span data-dc-tpl="15" style="flex: 1 1 0%;"><span class="sc-interp">Dashboard</span></span>
+      
+    </a>
+    
+  
+    <a data-dc-tpl="11" href="#" style="display: flex; align-items: center; gap: 12px; height: 38px; padding: 0px 10px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); background: transparent; position: relative;">
+      <span data-dc-tpl="12" style="position: absolute; left: -12px; top: 9px; width: 3px; height: 20px; border-radius: 0px 3px 3px 0px; background: transparent;"></span>
+      <svg data-dc-tpl="13" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="14" d="M4 4h16v10H4zM8 20h8M12 14v6"></path></svg>
+      <span data-dc-tpl="15" style="flex: 1 1 0%;"><span class="sc-interp">POS</span></span>
+      
+    </a>
+    
+  
+    <a data-dc-tpl="11" href="#" style="display: flex; align-items: center; gap: 12px; height: 38px; padding: 0px 10px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); background: transparent; position: relative;">
+      <span data-dc-tpl="12" style="position: absolute; left: -12px; top: 9px; width: 3px; height: 20px; border-radius: 0px 3px 3px 0px; background: transparent;"></span>
+      <svg data-dc-tpl="13" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="14" d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"></path></svg>
+      <span data-dc-tpl="15" style="flex: 1 1 0%;"><span class="sc-interp">Catalog</span></span>
+      
+    </a>
+    
+  
+    <a data-dc-tpl="11" href="#" style="display: flex; align-items: center; gap: 12px; height: 38px; padding: 0px 10px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); background: transparent; position: relative;">
+      <span data-dc-tpl="12" style="position: absolute; left: -12px; top: 9px; width: 3px; height: 20px; border-radius: 0px 3px 3px 0px; background: transparent;"></span>
+      <svg data-dc-tpl="13" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="14" d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"></path></svg>
+      <span data-dc-tpl="15" style="flex: 1 1 0%;"><span class="sc-interp">Inventory</span></span>
+      <span data-dc-tpl="17" style="min-width: 22px; height: 20px; padding: 0px 6px; border-radius: 99px; background: var(--warning-soft); color: var(--warning); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;"><span class="sc-interp">12</span></span>
+    </a>
+    
+  
+    <a data-dc-tpl="11" href="#" style="display: flex; align-items: center; gap: 12px; height: 38px; padding: 0px 10px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); background: transparent; position: relative;">
+      <span data-dc-tpl="12" style="position: absolute; left: -12px; top: 9px; width: 3px; height: 20px; border-radius: 0px 3px 3px 0px; background: transparent;"></span>
+      <svg data-dc-tpl="13" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="14" d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7 18h.01M17 18h.01"></path></svg>
+      <span data-dc-tpl="15" style="flex: 1 1 0%;"><span class="sc-interp">Purchasing</span></span>
+      <span data-dc-tpl="17" style="min-width: 22px; height: 20px; padding: 0px 6px; border-radius: 99px; background: var(--surface-3); color: var(--text-2); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;"><span class="sc-interp">3</span></span>
+    </a>
+    
+  
+    <a data-dc-tpl="11" href="#" style="display: flex; align-items: center; gap: 12px; height: 38px; padding: 0px 10px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); background: transparent; position: relative;">
+      <span data-dc-tpl="12" style="position: absolute; left: -12px; top: 9px; width: 3px; height: 20px; border-radius: 0px 3px 3px 0px; background: transparent;"></span>
+      <svg data-dc-tpl="13" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="14" d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"></path></svg>
+      <span data-dc-tpl="15" style="flex: 1 1 0%;"><span class="sc-interp">Sales</span></span>
+      
+    </a>
+    
+  
+    <a data-dc-tpl="11" href="#" style="display: flex; align-items: center; gap: 12px; height: 38px; padding: 0px 10px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); background: transparent; position: relative;">
+      <span data-dc-tpl="12" style="position: absolute; left: -12px; top: 9px; width: 3px; height: 20px; border-radius: 0px 3px 3px 0px; background: transparent;"></span>
+      <svg data-dc-tpl="13" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="14" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.5 3.5 5.2"></path></svg>
+      <span data-dc-tpl="15" style="flex: 1 1 0%;"><span class="sc-interp">Customers</span></span>
+      
+    </a>
+    
+  
+    <a data-dc-tpl="11" href="#" style="display: flex; align-items: center; gap: 12px; height: 38px; padding: 0px 10px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); background: transparent; position: relative;">
+      <span data-dc-tpl="12" style="position: absolute; left: -12px; top: 9px; width: 3px; height: 20px; border-radius: 0px 3px 3px 0px; background: transparent;"></span>
+      <svg data-dc-tpl="13" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="14" d="M3 21V9l6-4v4l6-4v4l6-4v16zM7 17h2M11 17h2M15 17h2"></path></svg>
+      <span data-dc-tpl="15" style="flex: 1 1 0%;"><span class="sc-interp">Suppliers</span></span>
+      
+    </a>
+    
+  
+    <a data-dc-tpl="11" href="#" style="display: flex; align-items: center; gap: 12px; height: 38px; padding: 0px 10px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); background: transparent; position: relative;">
+      <span data-dc-tpl="12" style="position: absolute; left: -12px; top: 9px; width: 3px; height: 20px; border-radius: 0px 3px 3px 0px; background: transparent;"></span>
+      <svg data-dc-tpl="13" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="14" d="M3 6h18v14H3zM3 10h18M16 15h2"></path></svg>
+      <span data-dc-tpl="15" style="flex: 1 1 0%;"><span class="sc-interp">Finance</span></span>
+      <span data-dc-tpl="17" style="min-width: 22px; height: 20px; padding: 0px 6px; border-radius: 99px; background: var(--surface-3); color: var(--text-2); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;"><span class="sc-interp">2</span></span>
+    </a>
+    
+  
+    <a data-dc-tpl="11" href="#" style="display: flex; align-items: center; gap: 12px; height: 38px; padding: 0px 10px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-2); background: transparent; position: relative;">
+      <span data-dc-tpl="12" style="position: absolute; left: -12px; top: 9px; width: 3px; height: 20px; border-radius: 0px 3px 3px 0px; background: transparent;"></span>
+      <svg data-dc-tpl="13" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="14" d="M4 20V4M4 20h16M8 15l4-4 3 3 5-6"></path></svg>
+      <span data-dc-tpl="15" style="flex: 1 1 0%;"><span class="sc-interp">Reports</span></span>
+      
+    </a>
+    
+  
+    <a data-dc-tpl="11" href="#" style="display: flex; align-items: center; gap: 12px; height: 38px; padding: 0px 10px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 650; color: var(--text); background: transparent; position: relative;">
+      <span data-dc-tpl="12" style="position: absolute; left: -12px; top: 9px; width: 3px; height: 20px; border-radius: 0px 3px 3px 0px; background: var(--brand);"></span>
+      <svg data-dc-tpl="13" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="14" d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>
+      <span data-dc-tpl="15" style="flex: 1 1 0%;"><span class="sc-interp">Settings</span></span>
+      
+    </a>
+    
+      <div data-dc-tpl="19" style="display: flex; flex-direction: column; gap: 1px; margin: 2px 0px 6px 19px; padding-left: 12px; border-left: 1px solid var(--border);">
+        <a data-dc-tpl="21" href="#" style="height: 32px; display: flex; align-items: center; padding: 0px 10px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 650; color: var(--text); background: var(--surface-2);"><span class="sc-interp">Users &amp; roles</span></a><a data-dc-tpl="21" href="#" style="height: 32px; display: flex; align-items: center; padding: 0px 10px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500; color: var(--text-2); background: transparent;"><span class="sc-interp">Branches</span></a><a data-dc-tpl="21" href="#" style="height: 32px; display: flex; align-items: center; padding: 0px 10px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500; color: var(--text-2); background: transparent;"><span class="sc-interp">Tax &amp; TRA</span></a><a data-dc-tpl="21" href="#" style="height: 32px; display: flex; align-items: center; padding: 0px 10px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500; color: var(--text-2); background: transparent;"><span class="sc-interp">Payment methods</span></a><a data-dc-tpl="21" href="#" style="height: 32px; display: flex; align-items: center; padding: 0px 10px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500; color: var(--text-2); background: transparent;"><span class="sc-interp">Devices</span></a>
+      </div>
+    
+  
+  <div data-dc-tpl="22" style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding-top: 16px;">
+    <div data-dc-tpl="23" style="padding: 12px; border-radius: 12px; background: var(--surface-2); display: flex; flex-direction: column; gap: 6px;">
+      <span data-dc-tpl="24" style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--success);"><span data-dc-tpl="25" style="width: 7px; height: 7px; border-radius: 9px; background: currentcolor;"></span><span class="sc-interp">All tills synced</span></span>
+      <span data-dc-tpl="26" style="font-size: 12px; color: var(--text-3);">Kariakoo 3 · Mbezi 2 · Tegeta 1</span>
+    </div>
+    <div data-dc-tpl="27" style="display: flex; align-items: center; gap: 10px; padding: 6px 4px;">
+      <span data-dc-tpl="28" style="width: 34px; height: 34px; border-radius: 99px; background: var(--ink); color: var(--on-ink); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;"><span class="sc-interp">GA</span></span>
+      <div data-dc-tpl="29" style="flex: 1 1 0%; min-width: 0px;"><div data-dc-tpl="30" style="font-size: 13px; font-weight: 650; color: var(--text);"><span class="sc-interp">Gerald A.</span></div><div data-dc-tpl="31" style="font-size: 12px; color: var(--text-3);"><span class="sc-interp">Owner</span></div></div>
+    </div>
+  </div></nav></div>
+  </div>
+  <div data-dc-tpl="6" style="flex: 999 1 560px; min-width: 0px; display: flex; flex-direction: column;">
+    <div class="sc-host" data-sc-name="Topbar" data-dc-tpl="7"><header data-dc-tpl="3" class="gx " style="height: 60px; display: flex; align-items: center; gap: 10px; padding: 0px 28px; border-bottom: 1px solid var(--border); background: var(--surface);">
+  <button data-dc-tpl="4" style="height: 36px; padding: 0px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); font-size: 13px; font-weight: 650; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;"><svg data-dc-tpl="5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path data-dc-tpl="6" d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"></path></svg><span class="sc-interp">All branches</span><svg data-dc-tpl="7" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path data-dc-tpl="8" d="m6 9 6 6 6-6"></path></svg></button>
+  <nav data-dc-tpl="9" aria-label="Breadcrumb" style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-3); white-space: nowrap; overflow: hidden;">
+    <span data-dc-tpl="11" style="color: var(--text-3); font-weight: 500;"><span class="sc-interp"></span><span class="sc-interp">Settings</span></span><span data-dc-tpl="11" style="color: var(--text); font-weight: 650;"><span class="sc-interp">/  </span><span class="sc-interp">Roles &amp; permissions</span></span>
+  </nav>
+  <span data-dc-tpl="12" style="flex: 1 1 0%;"></span>
+  <div data-dc-tpl="13" style="width: 300px; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0px 12px; border-radius: 9px; background: var(--surface-2); color: var(--text-3); font-size: 13px;"><svg data-dc-tpl="14" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle data-dc-tpl="15" cx="11" cy="11" r="7"></circle><path data-dc-tpl="16" d="m20 20-3.5-3.5"></path></svg><span data-dc-tpl="17" style="flex: 1 1 0%;"><span class="sc-interp">Search or jump to…</span></span><span data-dc-tpl="18" style="height: 20px; padding: 0px 6px; border-radius: 5px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 11px; font-weight: 600; display: inline-flex; align-items: center;">Ctrl K</span></div>
+  <div data-dc-tpl="19" style="display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--surface-2);">
+    <button data-dc-tpl="20" style="height: 30px; min-width: 40px; border: 0px; border-radius: 7px; background: var(--surface); font-size: 12px; font-weight: 700;">EN</button>
+    <button data-dc-tpl="21" style="height: 30px; min-width: 40px; border: 0px; border-radius: 7px; background: transparent; font-size: 12px; font-weight: 700;">SW</button>
+  </div>
+  <button data-dc-tpl="22" class="tbi" aria-label="Switch theme" title="Switch theme · Ctrl+Shift+L"><svg data-dc-tpl="23" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path data-dc-tpl="24" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+  <button data-dc-tpl="25" class="tbi" aria-label="Notifications" title="Notifications · G N"><svg data-dc-tpl="26" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-dc-tpl="27" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path data-dc-tpl="28" d="M10 21h4"></path></svg><span data-dc-tpl="29" style="position: absolute; top: 6px; right: 7px; width: 8px; height: 8px; border-radius: 9px; background: var(--brand); border: 2px solid var(--surface);"></span></button>
+  <button data-dc-tpl="30" aria-label="User menu" style="width: 36px; height: 36px; border-radius: 99px; border: 0px; background: var(--ink); color: var(--on-ink); font-size: 12px; font-weight: 700;"><span class="sc-interp">GA</span></button></header></div>
+    <main data-dc-tpl="8" style="padding: 28px; display: flex; flex-direction: column; gap: 20px;"><div data-dc-tpl="9" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;">
+  <div data-dc-tpl="10"><div data-dc-tpl="11" class="lb">Settings</div><h1 data-dc-tpl="12" style="margin: 4px 0px 0px; font-size: 26px; font-weight: 800; letter-spacing: -0.02em;">Roles &amp; permissions</h1></div>
+  <div data-dc-tpl="13" style="display: flex; gap: 8px;"><button data-dc-tpl="14" class="bs">Audit log</button><button data-dc-tpl="15" class="bp">New role</button></div></div><div data-dc-tpl="16" style="display: flex; gap: 18px; font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--border);">
+  <span data-dc-tpl="17" style="padding: 10px 0px; color: var(--text-3);">Business</span><span data-dc-tpl="18" style="padding: 10px 0px; color: var(--text-3);">Branches</span><span data-dc-tpl="19" style="padding: 10px 0px; border-bottom: 2px solid var(--brand); margin-bottom: -1px;">Roles &amp; permissions</span><span data-dc-tpl="20" style="padding: 10px 0px; color: var(--text-3);">Users 23</span><span data-dc-tpl="21" style="padding: 10px 0px; color: var(--text-3);">Tax &amp; TRA EFD</span><span data-dc-tpl="22" style="padding: 10px 0px; color: var(--text-3);">Payments</span><span data-dc-tpl="23" style="padding: 10px 0px; color: var(--text-3);">Receipts &amp; printers</span></div><section data-dc-tpl="24" class="cd" style="padding: 0px; gap: 0px; overflow: hidden;">
+  <div data-dc-tpl="25" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border);"><h2 data-dc-tpl="26" style="margin: 0px; font-size: 15px; font-weight: 700;">Permission matrix</h2><span data-dc-tpl="27" style="font-size: 12px; color: var(--text-3);">Above a limit, the till asks for a manager PIN</span></div>
+  <table data-dc-tpl="28" class="tt">
+    <thead data-dc-tpl="29"><tr data-dc-tpl="30"><th data-dc-tpl="31" scope="col" style="width: 28%;">Permission</th><th data-dc-tpl="32" scope="col" style="width: 12%; text-align: center;">Owner</th><th data-dc-tpl="33" scope="col" style="width: 12%; text-align: center;">Manager</th><th data-dc-tpl="34" scope="col" style="width: 12%; text-align: center;">Accountant</th><th data-dc-tpl="35" scope="col" style="width: 12%; text-align: center;">Storekeeper</th><th data-dc-tpl="36" scope="col" style="width: 12%; text-align: center;">Cashier</th><th data-dc-tpl="37" scope="col" style="width: 12%; text-align: center;">Sales rep</th></tr></thead>
+    <tbody data-dc-tpl="38">
+      <tr data-dc-tpl="39"><th data-dc-tpl="40" scope="row" style="font-weight: 650;">Sell at the till</th><td data-dc-tpl="41" style="text-align: center;"><span data-dc-tpl="42" class="ck y">✓</span></td><td data-dc-tpl="43" style="text-align: center;"><span data-dc-tpl="44" class="ck y">✓</span></td><td data-dc-tpl="45" style="text-align: center;"><span data-dc-tpl="46" class="ck n"></span></td><td data-dc-tpl="47" style="text-align: center;"><span data-dc-tpl="48" class="ck n"></span></td><td data-dc-tpl="49" style="text-align: center;"><span data-dc-tpl="50" class="ck y">✓</span></td><td data-dc-tpl="51" style="text-align: center;"><span data-dc-tpl="52" class="ck y">✓</span></td></tr>
+      <tr data-dc-tpl="53"><th data-dc-tpl="54" scope="row" style="font-weight: 650;">Give discount</th><td data-dc-tpl="55" style="text-align: center;"><span data-dc-tpl="56" class="lim">Any</span></td><td data-dc-tpl="57" style="text-align: center;"><span data-dc-tpl="58" class="lim">Up to 10%</span></td><td data-dc-tpl="59" style="text-align: center;"><span data-dc-tpl="60" class="ck n"></span></td><td data-dc-tpl="61" style="text-align: center;"><span data-dc-tpl="62" class="ck n"></span></td><td data-dc-tpl="63" style="text-align: center;"><span data-dc-tpl="64" class="lim">Up to 2%</span></td><td data-dc-tpl="65" style="text-align: center;"><span data-dc-tpl="66" class="lim">Up to 5%</span></td></tr>
+      <tr data-dc-tpl="67"><th data-dc-tpl="68" scope="row" style="font-weight: 650;">Void a line or sale</th><td data-dc-tpl="69" style="text-align: center;"><span data-dc-tpl="70" class="ck y">✓</span></td><td data-dc-tpl="71" style="text-align: center;"><span data-dc-tpl="72" class="ck y">✓</span></td><td data-dc-tpl="73" style="text-align: center;"><span data-dc-tpl="74" class="ck n"></span></td><td data-dc-tpl="75" style="text-align: center;"><span data-dc-tpl="76" class="ck n"></span></td><td data-dc-tpl="77" style="text-align: center;"><span data-dc-tpl="78" class="lim">Before pay</span></td><td data-dc-tpl="79" style="text-align: center;"><span data-dc-tpl="80" class="ck n"></span></td></tr>
+      <tr data-dc-tpl="81"><th data-dc-tpl="82" scope="row" style="font-weight: 650;">Refund</th><td data-dc-tpl="83" style="text-align: center;"><span data-dc-tpl="84" class="lim">Any</span></td><td data-dc-tpl="85" style="text-align: center;"><span data-dc-tpl="86" class="lim">≤ 1,000,000</span></td><td data-dc-tpl="87" style="text-align: center;"><span data-dc-tpl="88" class="ck n"></span></td><td data-dc-tpl="89" style="text-align: center;"><span data-dc-tpl="90" class="ck n"></span></td><td data-dc-tpl="91" style="text-align: center;"><span data-dc-tpl="92" class="ck n"></span></td><td data-dc-tpl="93" style="text-align: center;"><span data-dc-tpl="94" class="ck n"></span></td></tr>
+      <tr data-dc-tpl="95"><th data-dc-tpl="96" scope="row" style="font-weight: 650;">Sell on credit over limit</th><td data-dc-tpl="97" style="text-align: center;"><span data-dc-tpl="98" class="lim">Any</span></td><td data-dc-tpl="99" style="text-align: center;"><span data-dc-tpl="100" class="lim">≤ 2,000,000</span></td><td data-dc-tpl="101" style="text-align: center;"><span data-dc-tpl="102" class="ck n"></span></td><td data-dc-tpl="103" style="text-align: center;"><span data-dc-tpl="104" class="ck n"></span></td><td data-dc-tpl="105" style="text-align: center;"><span data-dc-tpl="106" class="ck n"></span></td><td data-dc-tpl="107" style="text-align: center;"><span data-dc-tpl="108" class="ck n"></span></td></tr>
+      <tr data-dc-tpl="109"><th data-dc-tpl="110" scope="row" style="font-weight: 650;">Change prices</th><td data-dc-tpl="111" style="text-align: center;"><span data-dc-tpl="112" class="ck y">✓</span></td><td data-dc-tpl="113" style="text-align: center;"><span data-dc-tpl="114" class="ck y">✓</span></td><td data-dc-tpl="115" style="text-align: center;"><span data-dc-tpl="116" class="ck n"></span></td><td data-dc-tpl="117" style="text-align: center;"><span data-dc-tpl="118" class="ck n"></span></td><td data-dc-tpl="119" style="text-align: center;"><span data-dc-tpl="120" class="ck n"></span></td><td data-dc-tpl="121" style="text-align: center;"><span data-dc-tpl="122" class="ck n"></span></td></tr>
+      <tr data-dc-tpl="123"><th data-dc-tpl="124" scope="row" style="font-weight: 650;">Receive goods &amp; transfers</th><td data-dc-tpl="125" style="text-align: center;"><span data-dc-tpl="126" class="ck y">✓</span></td><td data-dc-tpl="127" style="text-align: center;"><span data-dc-tpl="128" class="ck y">✓</span></td><td data-dc-tpl="129" style="text-align: center;"><span data-dc-tpl="130" class="ck n"></span></td><td data-dc-tpl="131" style="text-align: center;"><span data-dc-tpl="132" class="ck y">✓</span></td><td data-dc-tpl="133" style="text-align: center;"><span data-dc-tpl="134" class="ck n"></span></td><td data-dc-tpl="135" style="text-align: center;"><span data-dc-tpl="136" class="ck n"></span></td></tr>
+      <tr data-dc-tpl="137"><th data-dc-tpl="138" scope="row" style="font-weight: 650;">Approve purchase orders</th><td data-dc-tpl="139" style="text-align: center;"><span data-dc-tpl="140" class="lim">Any</span></td><td data-dc-tpl="141" style="text-align: center;"><span data-dc-tpl="142" class="lim">≤ 5,000,000</span></td><td data-dc-tpl="143" style="text-align: center;"><span data-dc-tpl="144" class="ck n"></span></td><td data-dc-tpl="145" style="text-align: center;"><span data-dc-tpl="146" class="ck n"></span></td><td data-dc-tpl="147" style="text-align: center;"><span data-dc-tpl="148" class="ck n"></span></td><td data-dc-tpl="149" style="text-align: center;"><span data-dc-tpl="150" class="ck n"></span></td></tr>
+      <tr data-dc-tpl="151"><th data-dc-tpl="152" scope="row" style="font-weight: 650;">Expenses &amp; reconciliation</th><td data-dc-tpl="153" style="text-align: center;"><span data-dc-tpl="154" class="ck y">✓</span></td><td data-dc-tpl="155" style="text-align: center;"><span data-dc-tpl="156" class="lim">≤ 500,000</span></td><td data-dc-tpl="157" style="text-align: center;"><span data-dc-tpl="158" class="ck y">✓</span></td><td data-dc-tpl="159" style="text-align: center;"><span data-dc-tpl="160" class="lim">≤ 500,000</span></td><td data-dc-tpl="161" style="text-align: center;"><span data-dc-tpl="162" class="ck n"></span></td><td data-dc-tpl="163" style="text-align: center;"><span data-dc-tpl="164" class="ck n"></span></td></tr>
+      <tr data-dc-tpl="165"><th data-dc-tpl="166" scope="row" style="font-weight: 650;">See cost price &amp; profit</th><td data-dc-tpl="167" style="text-align: center;"><span data-dc-tpl="168" class="ck y">✓</span></td><td data-dc-tpl="169" style="text-align: center;"><span data-dc-tpl="170" class="ck y">✓</span></td><td data-dc-tpl="171" style="text-align: center;"><span data-dc-tpl="172" class="ck y">✓</span></td><td data-dc-tpl="173" style="text-align: center;"><span data-dc-tpl="174" class="ck n"></span></td><td data-dc-tpl="175" style="text-align: center;"><span data-dc-tpl="176" class="ck n"></span></td><td data-dc-tpl="177" style="text-align: center;"><span data-dc-tpl="178" class="ck n"></span></td></tr>
+    </tbody>
+    <tfoot data-dc-tpl="179"><tr data-dc-tpl="180"><th data-dc-tpl="181" scope="row" style="text-align: left;">Users with role</th><td data-dc-tpl="182" style="text-align: center;">1</td><td data-dc-tpl="183" style="text-align: center;">3</td><td data-dc-tpl="184" style="text-align: center;">1</td><td data-dc-tpl="185" style="text-align: center;">4</td><td data-dc-tpl="186" style="text-align: center;">11</td><td data-dc-tpl="187" style="text-align: center;">3</td></tr></tfoot>
+  </table></section><section data-dc-tpl="188" class="cd" style="padding: 0px; gap: 0px; overflow: hidden;">
+  <div data-dc-tpl="189" style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border);"><h2 data-dc-tpl="190" style="margin: 0px; font-size: 15px; font-weight: 700;">Recent users</h2><button data-dc-tpl="191" class="bs" style="height: 30px;">Invite user</button></div>
+  <table data-dc-tpl="192" class="tt">
+    <thead data-dc-tpl="193"><tr data-dc-tpl="194"><th data-dc-tpl="195" scope="col" style="width: 26%;">Name</th><th data-dc-tpl="196" scope="col" style="width: 16%;">Role</th><th data-dc-tpl="197" scope="col" style="width: 16%;">Branch</th><th data-dc-tpl="198" scope="col" style="width: 16%;">Phone</th><th data-dc-tpl="199" scope="col" style="width: 14%;">Last active</th><th data-dc-tpl="200" scope="col" style="width: 12%;">Status</th></tr></thead>
+    <tbody data-dc-tpl="201">
+      <tr data-dc-tpl="202"><td data-dc-tpl="203" style="font-weight: 600;">Rehema Kombo</td><td data-dc-tpl="204">Cashier</td><td data-dc-tpl="205">Mbezi</td><td data-dc-tpl="206">0715 220 418</td><td data-dc-tpl="207">Now · till 2</td><td data-dc-tpl="208"><span data-dc-tpl="209" class="b ok">Active</span></td></tr>
+      <tr data-dc-tpl="210"><td data-dc-tpl="211" style="font-weight: 600;">Salim Mohamed</td><td data-dc-tpl="212">Storekeeper</td><td data-dc-tpl="213">Kariakoo</td><td data-dc-tpl="214">0784 901 336</td><td data-dc-tpl="215">12 min ago</td><td data-dc-tpl="216"><span data-dc-tpl="217" class="b ok">Active</span></td></tr>
+      <tr data-dc-tpl="218"><td data-dc-tpl="219" style="font-weight: 600;">Neema Joseph</td><td data-dc-tpl="220">Sales rep</td><td data-dc-tpl="221">All branches</td><td data-dc-tpl="222">0756 118 274</td><td data-dc-tpl="223">Yesterday</td><td data-dc-tpl="224"><span data-dc-tpl="225" class="b ok">Active</span></td></tr>
+      <tr data-dc-tpl="226"><td data-dc-tpl="227" style="font-weight: 600;">Baraka Mollel</td><td data-dc-tpl="228">Cashier</td><td data-dc-tpl="229">Tegeta</td><td data-dc-tpl="230">0629 455 091</td><td data-dc-tpl="231" style="color: var(--text-3);">—</td><td data-dc-tpl="232"><span data-dc-tpl="233" class="b inf">Invited</span></td></tr>
+      <tr data-dc-tpl="234"><td data-dc-tpl="235" style="font-weight: 600;">Juma Athumani</td><td data-dc-tpl="236">Cashier</td><td data-dc-tpl="237">Kariakoo</td><td data-dc-tpl="238">0713 004 587</td><td data-dc-tpl="239">02 Dec</td><td data-dc-tpl="240"><span data-dc-tpl="241" class="b ne">Disabled</span></td></tr>
+    </tbody>
+  </table></section>
+
+    </main>
+  </div></div></div></div>
+
+
+
+</body></html>

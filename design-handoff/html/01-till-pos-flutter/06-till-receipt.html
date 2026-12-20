@@ -1,0 +1,169 @@
+<!DOCTYPE html><html><head><title>Till 5 · Receipt preview (80mm)</title><link rel="stylesheet" href="../../fonts/fonts.css"><meta charset="utf-8"><style>.sc-placeholder { background: color-mix(in srgb, currentcolor 8%, transparent 92%); border: 1px solid color-mix(in srgb, currentcolor, transparent); border-radius: 2px; box-sizing: border-box; overflow: hidden; }
+@keyframes sc-shine { 
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+html.sc-dc-streaming .sc-placeholder, html.sc-dc-streaming .sc-interp.sc-missing { position: relative; background: color-mix(in srgb, currentcolor 5%, transparent 95%); border-color: transparent; }
+html.sc-dc-streaming .sc-placeholder::before, html.sc-dc-streaming .sc-interp.sc-missing::before { content: ""; position: absolute; inset: 0px; pointer-events: none; background: linear-gradient(90deg, rgba(217, 119, 87, 0) 25%, rgba(247, 225, 211, 0.95) 37%, rgba(217, 119, 87, 0) 63%) 0% 0% / 400% 100%; animation: 1.4s ease 0s infinite normal none running sc-shine; }
+html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before, html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before { animation: auto ease 0s 1 normal none running none; background: color-mix(in srgb, currentcolor 8%, transparent 92%); }
+.sc-placeholder-error { padding: 4px 8px; font: 11px / 1.4 ui-monospace, monospace; color: color-mix(in srgb, currentcolor 70%, transparent 30%); word-break: break-word; }
+.sc-interp.sc-missing { display: inline-block; width: 2em; height: 1em; overflow: hidden; vertical-align: text-bottom; background: rgba(255, 255, 255, 0.3); border: 1px solid rgba(0, 0, 0, 0.5); border-radius: 2px; box-sizing: border-box; color: transparent; user-select: none; }
+.sc-interp.sc-unresolved { font-family: ui-monospace, monospace; font-size: 0.85em; color: color-mix(in srgb, currentcolor, transparent); background: color-mix(in srgb, currentcolor 10%, transparent 90%); border-radius: 3px; padding: 0px 3px; }
+.sc-host.sc-has-error { position: relative; }
+.sc-logic-error { position: absolute; top: 8px; left: 8px; z-index: 2147483647; max-width: 60ch; padding: 6px 10px; background: rgb(176, 0, 32); color: rgb(255, 255, 255); font: 12px / 1.4 ui-monospace, monospace; border-radius: 4px; white-space: pre-wrap; pointer-events: none; }
+@media print {
+  @page { margin: 0.5cm; }
+  figure, table { break-inside: avoid; }
+  #dc-root, #dc-root > .sc-host { height: auto; }
+  *, ::before, ::after { print-color-adjust: exact; backdrop-filter: none !important; animation-delay: -99s !important; animation-duration: 0.001s !important; animation-iteration-count: 1 !important; animation-fill-mode: both !important; animation-play-state: running !important; transition-duration: 0s !important; }
+}
+@layer {
+  @media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-iteration-count: 1 !important; animation-timing-function: linear(0 0%, 1 0.01%, 1 100%) !important; }
+}
+  :root[data-reduce-motion="true"], :root[data-reduce-motion="true"] *, :root[data-reduce-motion="true"] ::before, :root[data-reduce-motion="true"] ::after { animation-iteration-count: 1 !important; animation-timing-function: linear(0 0%, 1 0.01%, 1 100%) !important; }
+}
+@media print {
+  html { print-color-adjust: exact; }
+  * { scrollbar-width: none !important; }
+  [data-dc-editor-overlay], [data-omelette-chrome], [data-noncommentable] { display: none !important; }
+}
+x-dc { display: none !important; }
+.gx { --bg: #F6F6F7; --surface: #FFFFFF; --surface-2: #F2F2F4; --surface-3: #E9E9EC; --border: #E4E4E7; --border-strong: #D0D0D6; --text: #0C0C0F; --text-2: #46464F; --text-3: #676772; --ink: #111114; --on-ink: #FFFFFF; --brand: #D7141A; --brand-hover: #B91016; --brand-soft: #FDECEC; --brand-text: #C2121A; --on-brand: #FFFFFF; --success: #067647; --success-soft: #E6F5EC; --warning: #9A5800; --warning-soft: #FEF3DC; --danger: #B42318; --danger-soft: #FDECEA; --info: #1D4ED8; --info-soft: #EAF0FE; --neutral-soft: #EFEFF1; --overlay: rgba(12,12,15,.52); --shadow-sm: 0 1px 2px rgba(16,16,20,.06); --shadow-md: 0 1px 2px rgba(16,16,20,.05),0 6px 16px rgba(16,16,20,.07); --shadow-lg: 0 2px 6px rgba(16,16,20,.06),0 24px 48px rgba(16,16,20,.16); --c1: #111114; --c2: #D7141A; --c3: #2563EB; --c4: #0E9F6E; --c5: #D97706; --c6: #7C3AED; --c7: #A1A1AA; --grid: #EDEDF0; }
+.gx.dark { --bg: #09090B; --surface: #121215; --surface-2: #1A1A1E; --surface-3: #25252A; --border: #26262B; --border-strong: #3A3A42; --text: #F4F4F5; --text-2: #B6B6BF; --text-3: #90909A; --ink: #F4F4F5; --on-ink: #0B0B0D; --brand: #E01B22; --brand-hover: #F0353B; --brand-soft: rgba(240,60,66,.15); --brand-text: #FF6E73; --on-brand: #FFFFFF; --success: #4CD18F; --success-soft: rgba(76,209,143,.13); --warning: #F5B544; --warning-soft: rgba(245,181,68,.13); --danger: #FF7B72; --danger-soft: rgba(255,123,114,.13); --info: #7AAEFF; --info-soft: rgba(122,174,255,.13); --neutral-soft: #222227; --overlay: rgba(0,0,0,.62); --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow-md: 0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.35); --shadow-lg: 0 2px 6px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.55); --c1: #F4F4F5; --c2: #FF4D53; --c3: #5B8DEF; --c4: #34C28A; --c5: #F0A43A; --c6: #A78BFA; --c7: #6B6B75; --grid: #202025; }
+.gx { font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; letter-spacing: -0.006em; }
+.gx * { box-sizing: border-box; }
+.gx .num, .gx td, .gx .tnum { font-variant-numeric: tabular-nums; }
+.gx button, .gx input, .gx select { font: inherit; color: inherit; }
+.gx button { cursor: pointer; }
+.gx :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.gx .mono { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0px; }
+.gx-root { zoom: 0.95; }
+/*x https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap*/
+body { margin: 0px; }
+.r { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; line-height: 15px; color: rgb(17, 17, 17); }
+.rr { display: flex; justify-content: space-between; gap: 8px; }
+.hr { border-top: 1px dashed rgb(153, 153, 153); margin: 7px 0px; }
+.qa { height: 56px; padding: 0px 18px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 15px; font-weight: 650; display: inline-flex; align-items: center; gap: 10px; }
+/*x https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..300&display=swap*/
+/*x https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,100..900&display=swap*/
+/*x https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@1,500&display=swap*/
+/*x https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@1,700&display=swap*/
+body:not([data-dc-editor-overlay-hidden]) [data-dc-editor-hover][data-dc-editor-hover-stroke]:not([data-dc-editor-selected]) { filter: drop-shadow(0 0 calc(1*var(--dc-chrome-unit,1px)) color-mix(in srgb,#2a78d6 90%,transparent)) drop-shadow(0 0 calc(2*var(--dc-chrome-unit,1px)) color-mix(in srgb,#2a78d6 55%,transparent)) !important; }
+body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy="copy"]) [data-dc-editor-dragging], body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy]) [data-dc-dragging], body[data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower] { opacity: 0.55 !important; }
+:is(body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy="copy"]) [data-dc-editor-dragging], body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy]) [data-dc-dragging], body[data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]):where(:not([style*="outline-offset"])) { outline: calc(2*var(--dc-chrome-unit,1px)) solid #2a78d6 !important; outline-offset: calc(-1*var(--dc-chrome-unit,1px)) !important; }
+body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging], body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging], body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging] > *, body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging] > * { opacity: 0 !important; outline: none !important; }
+[data-dc-editor-drag-proxy], [data-dc-editor-drag-proxy] * { pointer-events: none !important; }
+body[data-dc-editor-no-anchor], body[data-dc-editor-no-anchor] * { overflow-anchor: none !important; }
+body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) * { cursor: default !important; user-select: none !important; }
+body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) :not([data-dc-editor-overlay-root]):not([data-dc-editor-overlay-root] *) { pointer-events: auto !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]), body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]) { pointer-events: none !important; }
+body[data-dc-editor-move] :not([data-dc-editor-overlay-root]):not([data-dc-editor-overlay-root] *) { pointer-events: auto !important; transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+img[data-tool-layer]:not(#dc-no-such-id) { pointer-events: none !important; }
+body[data-dc-editor-on] :is([data-dc-editor-clear], [data-dc-editor-clear] :not(svg *)):not(#dc-no-such-id) { pointer-events: none !important; }
+body[data-dc-editor-on][data-dc-editor-tool="rect"] *, body[data-dc-editor-on][data-dc-editor-tool="frame"] *, body[data-dc-editor-on][data-dc-editor-tool="grid"] *, body[data-dc-editor-on][data-dc-editor-tool="table"] *, body[data-dc-editor-on][data-dc-editor-tool="oval"] *, body[data-dc-editor-on][data-dc-editor-tool="arrow"] *, body[data-dc-editor-on][data-dc-editor-tool="line"] * { cursor: crosshair !important; }
+body[data-dc-editor-on][data-dc-editor-tool="text"] * { cursor: text !important; }
+body[data-dc-editor-on][data-dc-editor-tool="draw"] * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20viewBox=%220%200%2016%2016%22%3E%3Cpath%20d=%22M2%2014l1-4%208-8a2.1%202.1%200%200%201%203%203l-8%208-4%201z%22%20fill=%22%23333%22%20stroke=%22%23fff%22%20stroke-width=%221%22/%3E%3C/svg%3E") 1 15, crosshair !important; }
+body[data-dc-editor-on] [data-dc-editor-editing][contenteditable], body[data-dc-editor-on] [data-dc-editor-editing][contenteditable] *, body[data-dc-editor-on] [data-dc-editor-svg-editing] { cursor: text !important; }
+@supports (-webkit-touch-callout:none) {
+  body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) * { user-select: none !important; }
+  body[data-dc-editor-on] [data-dc-editor-editing], body[data-dc-editor-on] [data-dc-editor-editing] * { user-select: text !important; }
+}
+body[data-dc-editor-on] [data-dc-editor-editing]:not(:focus)::selection, body[data-dc-editor-on] [data-dc-editor-editing]:not(:focus) ::selection { background-color: rgba(103, 165, 233, 0.5); }
+@supports not (-webkit-touch-callout:none) {
+  @media (pointer: coarse) {
+  :where(:root)::selection { background-color: rgba(103, 165, 233, 0.5); }
+}
+}
+body[data-dc-editor-on] [data-dc-editor-editing="import"] { outline: none !important; }
+body[data-dc-editor-table] :is(td, th)[data-dc-editor-editing] { outline: none !important; }
+@media screen {
+  html:not([data-dc-canvas]):has(body[data-dc-editor-on]:not([data-dc-capturing]) .sc-host) { background: var(--dc-editor-backdrop,#ededeb); }
+  html:not([data-dc-canvas]) body[data-dc-editor-on]:not([data-dc-capturing]):has(.sc-host) { background: var(--dc-editor-backdrop,#ededeb); }
+}
+html:not([data-dc-canvas]) body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host) { min-height: calc(100vh - var(--dc-editor-host-vpad,0px)); }
+@media screen {
+  html:not([data-dc-canvas]) body[data-dc-editor-on]:not([data-dc-capturing]) .sc-host:not(.sc-host .sc-host) { background: var(--dc-editor-host-bg,#fff); }
+}
+html[data-dc-frameless], html[data-dc-frameless] body[data-dc-editor-on], html[data-dc-frameless] body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host) { background: transparent !important; min-height: 0px !important; }
+html:has(body[data-dc-capturing]), body[data-dc-capturing] { transition: none !important; }
+html[data-dc-canvas] { overflow: hidden; }
+html[data-dc-canvas] body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host)::before { content: ""; position: absolute; left: -100000px; top: -100000px; width: 200000px; height: 200000px; pointer-events: none; background: repeating-linear-gradient(45deg,var(--dc-editor-hatch-ink,rgba(0,0,0,.05)) 0 8px,transparent 8px 16px); clip-path: polygon(0px 0px, 100% 0px, 100% 50%, 50% 50%, 50% 100%, 0px 100%); }
+</style></head><body style="margin:0">
+<div id="dc-root"><div class="sc-host" data-sc-name="TillReceipt"><div data-dc-tpl="3" class="gx gx-root " style="width: 1438px; height: 809px; display: flex; background: var(--bg); overflow: hidden;">
+  <section data-dc-tpl="4" style="flex: 1 1 0%; padding: 56px 64px; display: flex; flex-direction: column; gap: 28px;">
+    <div data-dc-tpl="5" style="width: 64px; height: 64px; border-radius: 20px; background: var(--success-soft); color: var(--success); display: flex; align-items: center; justify-content: center;"><svg data-dc-tpl="6" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path data-dc-tpl="7" d="m5 12 5 5 9-10"></path></svg></div>
+    <div data-dc-tpl="8">
+      <h1 data-dc-tpl="9" style="margin: 0px; font-size: 40px; font-weight: 800; letter-spacing: -0.03em;">Sale complete</h1>
+      <p data-dc-tpl="10" style="margin: 8px 0px 0px; font-size: 17px; color: var(--text-2);">S-02-004871 · Mwakalinga Builders · 10:14</p>
+    </div>
+    <div data-dc-tpl="11" style="display: flex; gap: 16px;">
+      <div data-dc-tpl="12" style="flex: 1 1 0%; padding: 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border);"><div data-dc-tpl="13" style="font-size: 13px; font-weight: 600; color: var(--text-3);">Total</div><div data-dc-tpl="14" class="num" style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px;">TZS 1,413,250</div><div data-dc-tpl="15" style="font-size: 13px; color: var(--text-2); margin-top: 6px;">M-Pesa 900,000 · Cash 600,000</div></div>
+      <div data-dc-tpl="16" style="flex: 1 1 0%; padding: 20px; border-radius: 18px; background: var(--success-soft); border: 1px solid var(--success);"><div data-dc-tpl="17" style="font-size: 13px; font-weight: 700; color: var(--success);">Change given</div><div data-dc-tpl="18" class="num" style="font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px;">TZS 86,750</div><div data-dc-tpl="19" style="font-size: 13px; color: var(--text-2); margin-top: 6px;">Drawer closed 10:14:32</div></div>
+    </div>
+    <div data-dc-tpl="20" style="display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); font-size: 14px;">
+      <span data-dc-tpl="21" style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0px 10px; border-radius: 99px; background: var(--success-soft); color: var(--success); font-size: 12px; font-weight: 700;"><span data-dc-tpl="22" style="width: 6px; height: 6px; border-radius: 9px; background: currentcolor;"></span>TRA signed</span>
+      <span data-dc-tpl="23" style="color: var(--text-2);">Receipt registered with TRA VFD · verification code <span data-dc-tpl="24" class="mono" style="color: var(--text); font-weight: 600;">7F3C2A91</span></span>
+    </div>
+    <div data-dc-tpl="25" style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <button data-dc-tpl="26" class="qa"><svg data-dc-tpl="27" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path data-dc-tpl="28" d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"></path></svg>Print again</button>
+      <button data-dc-tpl="29" class="qa"><svg data-dc-tpl="30" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path data-dc-tpl="31" d="M4 5h16v11H8l-4 4z"></path></svg>Send by SMS</button>
+      <button data-dc-tpl="32" class="qa"><svg data-dc-tpl="33" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path data-dc-tpl="34" d="M3 4h7l2 3h9v13H3z"></path></svg>Delivery note</button>
+    </div>
+    <a data-dc-tpl="35" href="TillSell.dc.html" style="margin-top: auto; height: 72px; border-radius: 16px; background: var(--ink); color: var(--on-ink); text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 21px; font-weight: 800;">New sale <span data-dc-tpl="36" style="font-size: 13px; font-weight: 700; opacity: 0.7; padding: 2px 8px; border: 1px solid; border-radius: 6px;">any scan starts one</span></a>
+  </section>
+
+  <aside data-dc-tpl="37" style="width: 560px; flex: 0 0 auto; background: var(--surface-2); border-left: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding: 28px 0px 0px; gap: 14px;">
+    <div data-dc-tpl="38" style="font-size: 12px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.08em;">Receipt preview · 80mm</div>
+    <div data-dc-tpl="39" class="r" style="width: 302px; flex: 1 1 0%; background: rgb(255, 255, 255); padding: 18px 16px 0px; box-shadow: var(--shadow-lg); overflow: hidden; border-radius: 4px 4px 0px 0px;">
+      <div data-dc-tpl="40" style="text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px;">
+        <svg data-dc-tpl="41" width="72" height="9" viewBox="0 0 72 9" aria-hidden="true"><path data-dc-tpl="42" d="M22 8 C 38 2, 54 1, 70 3" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+        <div data-dc-tpl="43" style="font-family: Inter, sans-serif; font-weight: 900; font-size: 24px; letter-spacing: -0.05em; line-height: 1;">GERAX</div>
+        <div data-dc-tpl="44" style="font-weight: 700; margin-top: 4px;">GERAX LIMITED</div>
+        <div data-dc-tpl="45">Kariakoo, Msimbazi St, Dar es Salaam</div>
+        <div data-dc-tpl="46">TIN 123-456-789 · VRN 40-012345-K</div>
+        <div data-dc-tpl="47">+255 22 218 0000</div>
+      </div>
+      <div data-dc-tpl="48" class="hr"></div>
+      <div data-dc-tpl="49" class="rr"><span data-dc-tpl="50">Receipt</span><span data-dc-tpl="51">S-02-004871</span></div>
+      <div data-dc-tpl="52" class="rr"><span data-dc-tpl="53">Date</span><span data-dc-tpl="54">19 Dec 2026 10:14</span></div>
+      <div data-dc-tpl="55" class="rr"><span data-dc-tpl="56">Till / Cashier</span><span data-dc-tpl="57">02 / Neema M.</span></div>
+      <div data-dc-tpl="58" class="rr"><span data-dc-tpl="59">Customer</span><span data-dc-tpl="60">Mwakalinga Builders</span></div>
+      <div data-dc-tpl="61" class="rr"><span data-dc-tpl="62">Cust. TIN</span><span data-dc-tpl="63">104-882-310</span></div>
+      <div data-dc-tpl="64" class="hr"></div>
+      <div data-dc-tpl="65">Twiga Cement Extra 42.5R 50kg</div><div data-dc-tpl="66" class="rr"><span data-dc-tpl="67">  20 bag × 19,500</span><span data-dc-tpl="68">390,000</span></div>
+      <div data-dc-tpl="69">Y12 deformed bar 12m</div><div data-dc-tpl="70" class="rr"><span data-dc-tpl="71">  15 pc × 23,500</span><span data-dc-tpl="72">352,500</span></div>
+      <div data-dc-tpl="73">Alaf IT4 g28 3m</div><div data-dc-tpl="74" class="rr"><span data-dc-tpl="75">  10 sheet × 36,500</span><span data-dc-tpl="76">365,000</span></div><div data-dc-tpl="77" class="rr"><span data-dc-tpl="78">  Discount 5%</span><span data-dc-tpl="79">-18,250</span></div>
+      <div data-dc-tpl="80">Twin &amp; earth cable 2.5mm²</div><div data-dc-tpl="81" class="rr"><span data-dc-tpl="82">  30 m × 2,200</span><span data-dc-tpl="83">66,000</span></div>
+      <div data-dc-tpl="84">Goldstar silk vinyl white 20L</div><div data-dc-tpl="85" class="rr"><span data-dc-tpl="86">  1 tin × 168,000</span><span data-dc-tpl="87">168,000</span></div>
+      <div data-dc-tpl="88">PPR pipe 25mm PN20 4m</div><div data-dc-tpl="89" class="rr"><span data-dc-tpl="90">  12 pc × 7,500</span><span data-dc-tpl="91">90,000</span></div>
+      <div data-dc-tpl="92" class="hr"></div>
+      <div data-dc-tpl="93" class="rr"><span data-dc-tpl="94">Total excl. VAT</span><span data-dc-tpl="95">1,197,669</span></div>
+      <div data-dc-tpl="96" class="rr"><span data-dc-tpl="97">VAT 18%</span><span data-dc-tpl="98">215,581</span></div>
+      <div data-dc-tpl="99" class="rr" style="font-weight: 700; font-size: 14px; line-height: 20px;"><span data-dc-tpl="100">TOTAL TZS</span><span data-dc-tpl="101">1,413,250</span></div>
+      <div data-dc-tpl="102" class="rr"><span data-dc-tpl="103">M-Pesa SLK4H7Q2XM</span><span data-dc-tpl="104">900,000</span></div>
+      <div data-dc-tpl="105" class="rr"><span data-dc-tpl="106">Cash</span><span data-dc-tpl="107">600,000</span></div>
+      <div data-dc-tpl="108" class="rr" style="font-weight: 700;"><span data-dc-tpl="109">Change</span><span data-dc-tpl="110">86,750</span></div>
+      <div data-dc-tpl="111" class="hr"></div>
+      <div data-dc-tpl="112" style="display: flex; gap: 12px; align-items: center;">
+        <div data-dc-tpl="113" style="width: 92px; height: 92px; flex: 0 0 auto; border: 1px solid rgb(17, 17, 17); position: relative; display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(90deg, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 6px, rgb(229, 229, 229) 6px, rgb(229, 229, 229) 7px), rgb(255, 255, 255);">
+          <span data-dc-tpl="114" style="position: absolute; left: 4px; top: 4px; width: 22px; height: 22px; border: 5px solid rgb(17, 17, 17);"></span>
+          <span data-dc-tpl="115" style="position: absolute; right: 4px; top: 4px; width: 22px; height: 22px; border: 5px solid rgb(17, 17, 17);"></span>
+          <span data-dc-tpl="116" style="position: absolute; left: 4px; bottom: 4px; width: 22px; height: 22px; border: 5px solid rgb(17, 17, 17);"></span>
+          <span data-dc-tpl="117" style="font-size: 9px; font-weight: 700; background: rgb(255, 255, 255); padding: 1px 3px;">TRA QR</span>
+        </div>
+        <div data-dc-tpl="118" style="display: flex; flex-direction: column; gap: 2px;">
+          <div data-dc-tpl="119" style="font-weight: 700;">Verify at TRA</div>
+          <div data-dc-tpl="120">Code 7F3C2A91</div>
+          <div data-dc-tpl="121">Z no. 0419 · RCT 004871</div>
+          <div data-dc-tpl="122">VFD serial 10TZ100612</div>
+        </div>
+      </div>
+      <div data-dc-tpl="123" class="hr"></div>
+      <div data-dc-tpl="124" style="text-align: center;">Goods once sold are not returnable<br data-dc-tpl="125">without this receipt. Asante!</div>
+    </div>
+  </aside></div></div></div>
+
+
+
+</body></html>

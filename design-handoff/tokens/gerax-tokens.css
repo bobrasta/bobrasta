@@ -1,0 +1,12 @@
+/* GERAX design tokens — light (default) + dark. Mirrors shadcn/ui CSS-variable theming. */
+.gx{--bg:#F6F6F7;--surface:#FFFFFF;--surface-2:#F2F2F4;--surface-3:#E9E9EC;--border:#E4E4E7;--border-strong:#D0D0D6;--text:#0C0C0F;--text-2:#46464F;--text-3:#676772;--ink:#111114;--on-ink:#FFFFFF;--brand:#D7141A;--brand-hover:#B91016;--brand-soft:#FDECEC;--brand-text:#C2121A;--on-brand:#FFFFFF;--success:#067647;--success-soft:#E6F5EC;--warning:#9A5800;--warning-soft:#FEF3DC;--danger:#B42318;--danger-soft:#FDECEA;--info:#1D4ED8;--info-soft:#EAF0FE;--neutral-soft:#EFEFF1;--overlay:rgba(12,12,15,.52);--shadow-sm:0 1px 2px rgba(16,16,20,.06);--shadow-md:0 1px 2px rgba(16,16,20,.05),0 6px 16px rgba(16,16,20,.07);--shadow-lg:0 2px 6px rgba(16,16,20,.06),0 24px 48px rgba(16,16,20,.16);--c1:#111114;--c2:#D7141A;--c3:#2563EB;--c4:#0E9F6E;--c5:#D97706;--c6:#7C3AED;--c7:#A1A1AA;--grid:#EDEDF0}
+.gx.dark{--bg:#09090B;--surface:#121215;--surface-2:#1A1A1E;--surface-3:#25252A;--border:#26262B;--border-strong:#3A3A42;--text:#F4F4F5;--text-2:#B6B6BF;--text-3:#90909A;--ink:#F4F4F5;--on-ink:#0B0B0D;--brand:#E01B22;--brand-hover:#F0353B;--brand-soft:rgba(240,60,66,.15);--brand-text:#FF6E73;--on-brand:#FFFFFF;--success:#4CD18F;--success-soft:rgba(76,209,143,.13);--warning:#F5B544;--warning-soft:rgba(245,181,68,.13);--danger:#FF7B72;--danger-soft:rgba(255,123,114,.13);--info:#7AAEFF;--info-soft:rgba(122,174,255,.13);--neutral-soft:#222227;--overlay:rgba(0,0,0,.62);--shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-md:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.35);--shadow-lg:0 2px 6px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.55);--c1:#F4F4F5;--c2:#FF4D53;--c3:#5B8DEF;--c4:#34C28A;--c5:#F0A43A;--c6:#A78BFA;--c7:#6B6B75;--grid:#202025}
+.gx{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;letter-spacing:-0.006em}
+.gx *{box-sizing:border-box}
+.gx .num,.gx td,.gx .tnum{font-variant-numeric:tabular-nums}
+.gx button,.gx input,.gx select{font:inherit;color:inherit}
+.gx button{cursor:pointer}
+.gx :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.gx .mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:0}
+/* Global density: every screen renders at 95% (user feedback, batch 1). Root gets .gx-root; its CSS size is the frame size / 0.95. */
+.gx-root{zoom:.95}

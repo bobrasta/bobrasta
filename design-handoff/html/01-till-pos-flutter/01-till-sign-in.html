@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head><title>Till 1 · PIN sign-in</title><link rel="stylesheet" href="../../fonts/fonts.css"><meta charset="utf-8"><style>.sc-placeholder { background: color-mix(in srgb, currentcolor 8%, transparent 92%); border: 1px solid color-mix(in srgb, currentcolor, transparent); border-radius: 2px; box-sizing: border-box; overflow: hidden; }
+@keyframes sc-shine { 
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+html.sc-dc-streaming .sc-placeholder, html.sc-dc-streaming .sc-interp.sc-missing { position: relative; background: color-mix(in srgb, currentcolor 5%, transparent 95%); border-color: transparent; }
+html.sc-dc-streaming .sc-placeholder::before, html.sc-dc-streaming .sc-interp.sc-missing::before { content: ""; position: absolute; inset: 0px; pointer-events: none; background: linear-gradient(90deg, rgba(217, 119, 87, 0) 25%, rgba(247, 225, 211, 0.95) 37%, rgba(217, 119, 87, 0) 63%) 0% 0% / 400% 100%; animation: 1.4s ease 0s infinite normal none running sc-shine; }
+html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before, html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before { animation: auto ease 0s 1 normal none running none; background: color-mix(in srgb, currentcolor 8%, transparent 92%); }
+.sc-placeholder-error { padding: 4px 8px; font: 11px / 1.4 ui-monospace, monospace; color: color-mix(in srgb, currentcolor 70%, transparent 30%); word-break: break-word; }
+.sc-interp.sc-missing { display: inline-block; width: 2em; height: 1em; overflow: hidden; vertical-align: text-bottom; background: rgba(255, 255, 255, 0.3); border: 1px solid rgba(0, 0, 0, 0.5); border-radius: 2px; box-sizing: border-box; color: transparent; user-select: none; }
+.sc-interp.sc-unresolved { font-family: ui-monospace, monospace; font-size: 0.85em; color: color-mix(in srgb, currentcolor, transparent); background: color-mix(in srgb, currentcolor 10%, transparent 90%); border-radius: 3px; padding: 0px 3px; }
+.sc-host.sc-has-error { position: relative; }
+.sc-logic-error { position: absolute; top: 8px; left: 8px; z-index: 2147483647; max-width: 60ch; padding: 6px 10px; background: rgb(176, 0, 32); color: rgb(255, 255, 255); font: 12px / 1.4 ui-monospace, monospace; border-radius: 4px; white-space: pre-wrap; pointer-events: none; }
+@media print {
+  @page { margin: 0.5cm; }
+  figure, table { break-inside: avoid; }
+  #dc-root, #dc-root > .sc-host { height: auto; }
+  *, ::before, ::after { print-color-adjust: exact; backdrop-filter: none !important; animation-delay: -99s !important; animation-duration: 0.001s !important; animation-iteration-count: 1 !important; animation-fill-mode: both !important; animation-play-state: running !important; transition-duration: 0s !important; }
+}
+@layer {
+  @media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-iteration-count: 1 !important; animation-timing-function: linear(0 0%, 1 0.01%, 1 100%) !important; }
+}
+  :root[data-reduce-motion="true"], :root[data-reduce-motion="true"] *, :root[data-reduce-motion="true"] ::before, :root[data-reduce-motion="true"] ::after { animation-iteration-count: 1 !important; animation-timing-function: linear(0 0%, 1 0.01%, 1 100%) !important; }
+}
+@media print {
+  html { print-color-adjust: exact; }
+  * { scrollbar-width: none !important; }
+  [data-dc-editor-overlay], [data-omelette-chrome], [data-noncommentable] { display: none !important; }
+}
+x-dc { display: none !important; }
+.gx { --bg: #F6F6F7; --surface: #FFFFFF; --surface-2: #F2F2F4; --surface-3: #E9E9EC; --border: #E4E4E7; --border-strong: #D0D0D6; --text: #0C0C0F; --text-2: #46464F; --text-3: #676772; --ink: #111114; --on-ink: #FFFFFF; --brand: #D7141A; --brand-hover: #B91016; --brand-soft: #FDECEC; --brand-text: #C2121A; --on-brand: #FFFFFF; --success: #067647; --success-soft: #E6F5EC; --warning: #9A5800; --warning-soft: #FEF3DC; --danger: #B42318; --danger-soft: #FDECEA; --info: #1D4ED8; --info-soft: #EAF0FE; --neutral-soft: #EFEFF1; --overlay: rgba(12,12,15,.52); --shadow-sm: 0 1px 2px rgba(16,16,20,.06); --shadow-md: 0 1px 2px rgba(16,16,20,.05),0 6px 16px rgba(16,16,20,.07); --shadow-lg: 0 2px 6px rgba(16,16,20,.06),0 24px 48px rgba(16,16,20,.16); --c1: #111114; --c2: #D7141A; --c3: #2563EB; --c4: #0E9F6E; --c5: #D97706; --c6: #7C3AED; --c7: #A1A1AA; --grid: #EDEDF0; }
+.gx.dark { --bg: #09090B; --surface: #121215; --surface-2: #1A1A1E; --surface-3: #25252A; --border: #26262B; --border-strong: #3A3A42; --text: #F4F4F5; --text-2: #B6B6BF; --text-3: #90909A; --ink: #F4F4F5; --on-ink: #0B0B0D; --brand: #E01B22; --brand-hover: #F0353B; --brand-soft: rgba(240,60,66,.15); --brand-text: #FF6E73; --on-brand: #FFFFFF; --success: #4CD18F; --success-soft: rgba(76,209,143,.13); --warning: #F5B544; --warning-soft: rgba(245,181,68,.13); --danger: #FF7B72; --danger-soft: rgba(255,123,114,.13); --info: #7AAEFF; --info-soft: rgba(122,174,255,.13); --neutral-soft: #222227; --overlay: rgba(0,0,0,.62); --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow-md: 0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.35); --shadow-lg: 0 2px 6px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.55); --c1: #F4F4F5; --c2: #FF4D53; --c3: #5B8DEF; --c4: #34C28A; --c5: #F0A43A; --c6: #A78BFA; --c7: #6B6B75; --grid: #202025; }
+.gx { font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; letter-spacing: -0.006em; }
+.gx * { box-sizing: border-box; }
+.gx .num, .gx td, .gx .tnum { font-variant-numeric: tabular-nums; }
+.gx button, .gx input, .gx select { font: inherit; color: inherit; }
+.gx button { cursor: pointer; }
+.gx :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.gx .mono { font-family: "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0px; }
+.gx-root { zoom: 0.95; }
+/*x https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap*/
+body { margin: 0px; }
+.k { height: 72px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); font-size: 28px; font-weight: 650; color: var(--text); }
+.k:active { background: var(--surface-3); }
+/*x https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..300&display=swap*/
+/*x https://fonts.googleapis.com/css2?family=Inter:ital,wght@1,100..900&display=swap*/
+body:not([data-dc-editor-overlay-hidden]) [data-dc-editor-hover][data-dc-editor-hover-stroke]:not([data-dc-editor-selected]) { filter: drop-shadow(0 0 calc(1*var(--dc-chrome-unit,1px)) color-mix(in srgb,#2a78d6 90%,transparent)) drop-shadow(0 0 calc(2*var(--dc-chrome-unit,1px)) color-mix(in srgb,#2a78d6 55%,transparent)) !important; }
+body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy="copy"]) [data-dc-editor-dragging], body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy]) [data-dc-dragging], body[data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower] { opacity: 0.55 !important; }
+:is(body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy="copy"]) [data-dc-editor-dragging], body:not([data-dc-editor-overlay-hidden]):not([data-dc-editor-proxy]) [data-dc-dragging], body[data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]):where(:not([style*="outline-offset"])) { outline: calc(2*var(--dc-chrome-unit,1px)) solid #2a78d6 !important; outline-offset: calc(-1*var(--dc-chrome-unit,1px)) !important; }
+body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging], body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging], body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging] > *, body[data-dc-editor-proxy="move"]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging] > * { opacity: 0 !important; outline: none !important; }
+[data-dc-editor-drag-proxy], [data-dc-editor-drag-proxy] * { pointer-events: none !important; }
+body[data-dc-editor-no-anchor], body[data-dc-editor-no-anchor] * { overflow-anchor: none !important; }
+body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) * { cursor: default !important; user-select: none !important; }
+body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) :not([data-dc-editor-overlay-root]):not([data-dc-editor-overlay-root] *) { pointer-events: auto !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important; }
+body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]), body[data-dc-editor-on][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-editor-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-dragging]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]), body[data-dc-editor-move][data-dc-editor-brk]:not([data-dc-editor-overlay-hidden]) [data-dc-drag-follower]:not([data-dc-editor-overlay-root]) :not([data-dc-editor-overlay-root]) { pointer-events: none !important; }
+body[data-dc-editor-move] :not([data-dc-editor-overlay-root]):not([data-dc-editor-overlay-root] *) { pointer-events: auto !important; transition: none !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+img[data-tool-layer]:not(#dc-no-such-id) { pointer-events: none !important; }
+body[data-dc-editor-on] :is([data-dc-editor-clear], [data-dc-editor-clear] :not(svg *)):not(#dc-no-such-id) { pointer-events: none !important; }
+body[data-dc-editor-on][data-dc-editor-tool="rect"] *, body[data-dc-editor-on][data-dc-editor-tool="frame"] *, body[data-dc-editor-on][data-dc-editor-tool="grid"] *, body[data-dc-editor-on][data-dc-editor-tool="table"] *, body[data-dc-editor-on][data-dc-editor-tool="oval"] *, body[data-dc-editor-on][data-dc-editor-tool="arrow"] *, body[data-dc-editor-on][data-dc-editor-tool="line"] * { cursor: crosshair !important; }
+body[data-dc-editor-on][data-dc-editor-tool="text"] * { cursor: text !important; }
+body[data-dc-editor-on][data-dc-editor-tool="draw"] * { cursor: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2216%22%20height=%2216%22%20viewBox=%220%200%2016%2016%22%3E%3Cpath%20d=%22M2%2014l1-4%208-8a2.1%202.1%200%200%201%203%203l-8%208-4%201z%22%20fill=%22%23333%22%20stroke=%22%23fff%22%20stroke-width=%221%22/%3E%3C/svg%3E") 1 15, crosshair !important; }
+body[data-dc-editor-on] [data-dc-editor-editing][contenteditable], body[data-dc-editor-on] [data-dc-editor-editing][contenteditable] *, body[data-dc-editor-on] [data-dc-editor-svg-editing] { cursor: text !important; }
+@supports (-webkit-touch-callout:none) {
+  body[data-dc-editor-on]:not([data-dc-editor-tool="interact"]) * { user-select: none !important; }
+  body[data-dc-editor-on] [data-dc-editor-editing], body[data-dc-editor-on] [data-dc-editor-editing] * { user-select: text !important; }
+}
+body[data-dc-editor-on] [data-dc-editor-editing]:not(:focus)::selection, body[data-dc-editor-on] [data-dc-editor-editing]:not(:focus) ::selection { background-color: rgba(103, 165, 233, 0.5); }
+@supports not (-webkit-touch-callout:none) {
+  @media (pointer: coarse) {
+  :where(:root)::selection { background-color: rgba(103, 165, 233, 0.5); }
+}
+}
+body[data-dc-editor-on] [data-dc-editor-editing="import"] { outline: none !important; }
+body[data-dc-editor-table] :is(td, th)[data-dc-editor-editing] { outline: none !important; }
+@media screen {
+  html:not([data-dc-canvas]):has(body[data-dc-editor-on]:not([data-dc-capturing]) .sc-host) { background: var(--dc-editor-backdrop,#ededeb); }
+  html:not([data-dc-canvas]) body[data-dc-editor-on]:not([data-dc-capturing]):has(.sc-host) { background: var(--dc-editor-backdrop,#ededeb); }
+}
+html:not([data-dc-canvas]) body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host) { min-height: calc(100vh - var(--dc-editor-host-vpad,0px)); }
+@media screen {
+  html:not([data-dc-canvas]) body[data-dc-editor-on]:not([data-dc-capturing]) .sc-host:not(.sc-host .sc-host) { background: var(--dc-editor-host-bg,#fff); }
+}
+html[data-dc-frameless], html[data-dc-frameless] body[data-dc-editor-on], html[data-dc-frameless] body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host) { background: transparent !important; min-height: 0px !important; }
+html:has(body[data-dc-capturing]), body[data-dc-capturing] { transition: none !important; }
+html[data-dc-canvas] { overflow: hidden; }
+html[data-dc-canvas] body[data-dc-editor-on] .sc-host:not(.sc-host .sc-host)::before { content: ""; position: absolute; left: -100000px; top: -100000px; width: 200000px; height: 200000px; pointer-events: none; background: repeating-linear-gradient(45deg,var(--dc-editor-hatch-ink,rgba(0,0,0,.05)) 0 8px,transparent 8px 16px); clip-path: polygon(0px 0px, 100% 0px, 100% 50%, 50% 50%, 50% 100%, 0px 100%); }
+</style></head><body style="margin:0">
+<div id="dc-root"><div class="sc-host" data-sc-name="TillSignIn"><div data-dc-tpl="3" class="gx gx-root " style="width: 1438px; height: 809px; display: flex; background: var(--bg); overflow: hidden;">
+  <aside data-dc-tpl="4" class="gx dark" style="width: 520px; padding: 48px; display: flex; flex-direction: column; justify-content: space-between; background: rgb(11, 11, 13); position: relative; overflow: hidden;">
+    <svg data-dc-tpl="5" width="560" height="200" viewBox="0 0 560 200" aria-hidden="true" style="position: absolute; right: -140px; top: 120px; opacity: 0.9;"><path data-dc-tpl="6" d="M10 190 C 160 40, 360 10, 550 60" stroke="#E01B22" stroke-width="22" fill="none" stroke-linecap="round"></path></svg>
+    <div data-dc-tpl="7" style="display: flex; flex-direction: column; line-height: 1; width: 150px; position: relative;">
+      <svg data-dc-tpl="8" width="150" height="18" viewBox="0 0 150 18" aria-hidden="true"><path data-dc-tpl="9" d="M48 16 C 80 4, 118 1, 148 7" stroke="#E01B22" stroke-width="4.5" fill="none" stroke-linecap="round"></path></svg>
+      <div data-dc-tpl="10" style="font-weight: 900; font-size: 50px; letter-spacing: -0.05em;"><span data-dc-tpl="11" style="color: rgb(244, 244, 245);">GER</span><span data-dc-tpl="12" style="color: rgb(224, 27, 34);">AX</span></div>
+      <div data-dc-tpl="13" style="font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(144, 144, 154); margin-top: 8px;">Essence of Innovation</div>
+    </div>
+    <div data-dc-tpl="14" style="position: relative; display: flex; flex-direction: column; gap: 6px;">
+      <div data-dc-tpl="15" class="num" style="font-size: 88px; font-weight: 800; letter-spacing: -0.05em; color: rgb(244, 244, 245); line-height: 1;">07:42</div>
+      <div data-dc-tpl="16" style="font-size: 20px; font-weight: 500; color: rgb(182, 182, 191);">Saturday, 19 Dec 2026</div>
+    </div>
+    <div data-dc-tpl="17" style="position: relative; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: rgb(182, 182, 191);">
+      <div data-dc-tpl="18" style="display: flex; justify-content: space-between;"><span data-dc-tpl="19">Branch</span><span data-dc-tpl="20" style="color: rgb(244, 244, 245); font-weight: 600;">Kariakoo · Till 02</span></div>
+      <div data-dc-tpl="21" style="display: flex; justify-content: space-between;"><span data-dc-tpl="22">Last shift</span><span data-dc-tpl="23" style="color: rgb(244, 244, 245); font-weight: 600;">Closed 18 Dec, 19:06 · Juma K.</span></div>
+      <div data-dc-tpl="24" style="display: flex; justify-content: space-between; align-items: center;"><span data-dc-tpl="25">Connection</span><span data-dc-tpl="26" style="display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0px 10px; border-radius: 99px; background: rgba(76, 209, 143, 0.14); color: rgb(76, 209, 143); font-size: 13px; font-weight: 650;"><span data-dc-tpl="27" style="width: 6px; height: 6px; border-radius: 9px; background: currentcolor;"></span>Synced · 2 min ago</span></div>
+    </div>
+  </aside>
+
+  <main data-dc-tpl="28" style="flex: 1 1 0%; padding: 40px 72px; display: flex; flex-direction: column; gap: 28px;">
+    <div data-dc-tpl="29" style="display: flex; justify-content: space-between; align-items: center;">
+      <div data-dc-tpl="30">
+        <h1 data-dc-tpl="31" style="margin: 0px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em;">Who's selling today?</h1>
+        <p data-dc-tpl="32" style="margin: 6px 0px 0px; font-size: 15px; color: var(--text-2);">Tap your name, then enter your 4-digit PIN.</p>
+      </div>
+      <div data-dc-tpl="33" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface-2);">
+        <button data-dc-tpl="34" style="height: 40px; min-width: 56px; border: 0px; border-radius: 9px; background: var(--surface); box-shadow: var(--shadow-sm); font-weight: 700; font-size: 14px;">EN</button>
+        <button data-dc-tpl="35" style="height: 40px; min-width: 56px; border: 0px; border-radius: 9px; background: transparent; font-weight: 600; font-size: 14px; color: var(--text-2);">SW</button>
+      </div>
+    </div>
+    <div data-dc-tpl="36" style="display: grid; grid-template-columns: repeat(4, minmax(0px, 1fr)); gap: 12px;">
+      <button data-dc-tpl="37" style="height: 76px; border-radius: 14px; border: 2px solid var(--ink); background: var(--surface); display: flex; align-items: center; gap: 12px; padding: 0px 14px; text-align: left;"><span data-dc-tpl="38" style="width: 44px; height: 44px; border-radius: 99px; background: var(--ink); color: var(--on-ink); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: 0 0 auto;">NM</span><span data-dc-tpl="39"><span data-dc-tpl="40" style="display: block; font-size: 15px; font-weight: 700;">Neema M.</span><span data-dc-tpl="41" style="display: block; font-size: 12px; color: var(--text-3);">Cashier</span></span></button>
+      <button data-dc-tpl="42" style="height: 76px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; gap: 12px; padding: 0px 14px; text-align: left;"><span data-dc-tpl="43" style="width: 44px; height: 44px; border-radius: 99px; background: var(--surface-3); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: 0 0 auto;">JK</span><span data-dc-tpl="44"><span data-dc-tpl="45" style="display: block; font-size: 15px; font-weight: 700;">Juma K.</span><span data-dc-tpl="46" style="display: block; font-size: 12px; color: var(--text-3);">Cashier</span></span></button>
+      <button data-dc-tpl="47" style="height: 76px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; gap: 12px; padding: 0px 14px; text-align: left;"><span data-dc-tpl="48" style="width: 44px; height: 44px; border-radius: 99px; background: var(--surface-3); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: 0 0 auto;">AH</span><span data-dc-tpl="49"><span data-dc-tpl="50" style="display: block; font-size: 15px; font-weight: 700;">Asha H.</span><span data-dc-tpl="51" style="display: block; font-size: 12px; color: var(--text-3);">Cashier</span></span></button>
+      <button data-dc-tpl="52" style="height: 76px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; gap: 12px; padding: 0px 14px; text-align: left;"><span data-dc-tpl="53" style="width: 44px; height: 44px; border-radius: 99px; background: var(--surface-3); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: 0 0 auto;">BL</span><span data-dc-tpl="54"><span data-dc-tpl="55" style="display: block; font-size: 15px; font-weight: 700;">Baraka L.</span><span data-dc-tpl="56" style="display: block; font-size: 12px; color: var(--text-3);">Manager</span></span></button>
+    </div>
+    <div data-dc-tpl="57" style="display: flex; gap: 48px; align-items: stretch; flex: 1 1 0%;">
+      <div data-dc-tpl="58" style="flex: 1 1 0%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px;">
+        <div data-dc-tpl="59" style="font-size: 15px; font-weight: 600; color: var(--text-2);">PIN for Neema M.</div>
+        <div data-dc-tpl="60" aria-label="PIN entered digits" style="display: flex; gap: 18px;">
+          <span data-dc-tpl="62" style="width: 22px; height: 22px; border-radius: 99px; border: 2px solid var(--ink); background: var(--ink);"></span><span data-dc-tpl="62" style="width: 22px; height: 22px; border-radius: 99px; border: 2px solid var(--ink); background: var(--ink);"></span><span data-dc-tpl="62" style="width: 22px; height: 22px; border-radius: 99px; border: 2px solid var(--ink); background: transparent;"></span><span data-dc-tpl="62" style="width: 22px; height: 22px; border-radius: 99px; border: 2px solid var(--ink); background: transparent;"></span>
+        </div>
+        
+        <div data-dc-tpl="66" style="font-size: 14px; color: var(--text-3);">Try 1234 · forgot it? Ask a manager to reset.</div>
+      </div>
+      <div data-dc-tpl="67" style="width: 360px; display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 10px; align-content: center;">
+        <button data-dc-tpl="69" class="k" aria-label="1"><span class="sc-interp">1</span></button><button data-dc-tpl="69" class="k" aria-label="2"><span class="sc-interp">2</span></button><button data-dc-tpl="69" class="k" aria-label="3"><span class="sc-interp">3</span></button><button data-dc-tpl="69" class="k" aria-label="4"><span class="sc-interp">4</span></button><button data-dc-tpl="69" class="k" aria-label="5"><span class="sc-interp">5</span></button><button data-dc-tpl="69" class="k" aria-label="6"><span class="sc-interp">6</span></button><button data-dc-tpl="69" class="k" aria-label="7"><span class="sc-interp">7</span></button><button data-dc-tpl="69" class="k" aria-label="8"><span class="sc-interp">8</span></button><button data-dc-tpl="69" class="k" aria-label="9"><span class="sc-interp">9</span></button><button data-dc-tpl="69" class="k" aria-label="Clear"><span class="sc-interp">C</span></button><button data-dc-tpl="69" class="k" aria-label="0"><span class="sc-interp">0</span></button><button data-dc-tpl="69" class="k" aria-label="Delete"><span class="sc-interp">⌫</span></button>
+      </div>
+    </div>
+  </main></div></div></div>
+
+
+
+</body></html>
